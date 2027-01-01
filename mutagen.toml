@@ -1,0 +1,20 @@
+# Guardrail registry for WeatherAPI.
+# {workspace} is Mutagen's temporary copy of this project.
+# {config_dir} is this file's directory.
+
+[mutagen]
+freshness_sla_hours = 24
+
+[[guardrail]]
+name = "gitleaks-secret-scanner"
+category = "security"
+adapter = "secrets"
+owner = "security"
+command = ["gitleaks", "dir", "--verbose", "--no-color", "{workspace}"]
+
+[[guardrail]]
+name = "checkov-terraform-policy"
+category = "policy"
+adapter = "iac_policy"
+owner = "platform"
+command = ["checkov", "--directory", "{workspace}", "--framework", "terraform", "--compact", "--quiet"]
