@@ -2,7 +2,9 @@ name: Mutagen Guardrail Assurance
 
 on:
   push:
+    branches: [main, development]
   pull_request:
+    branches: [main, development]
   schedule:
     - cron: "0 */6 * * *" # run every six hours to keep checks fresh
   workflow_dispatch:
@@ -38,10 +40,11 @@ jobs:
           go install github.com/zricethezav/gitleaks/v8@v8.30.1
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Prove target repository guardrails catch planted violations
+      - name: Run Mutagen merge gate
         env:
           NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
           MUTAGEN_OTLP_LOGS_ENDPOINT: ${{ vars.MUTAGEN_OTLP_LOGS_ENDPOINT }}
+        continue-on-error: false
         run: |
           cd "$RUNNER_TEMP/mutagen-cli"
           python -m mutagen run \
