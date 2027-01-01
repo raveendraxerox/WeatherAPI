@@ -1,10 +1,12 @@
-name: WeatherAPI Mutagen assurance
+name: Mutagen Guardrail Assurance
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
-    branches: [main]
+    branches: [main, development]
+  schedule:
+    - cron: "0 */6 * * *" # run every six hours to keep checks fresh
   workflow_dispatch:
 
 permissions:
